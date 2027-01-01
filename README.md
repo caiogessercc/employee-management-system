@@ -1,5 +1,7 @@
 # Employee Management System
 
+[![CI](https://github.com/caiogessercc/employee-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/caiogessercc/employee-management-system/actions/workflows/ci.yml)
+
 ---
 
 ## Funcionalidades
