@@ -1,4 +1,4 @@
-package infrastructure.formatting;
+package io.github.caiogessercc.ems.infrastructure.formatting;
 
 import java.time.format.DateTimeFormatter;
 import java.time.LocalDate;
