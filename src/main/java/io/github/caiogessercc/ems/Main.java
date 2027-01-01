@@ -1,7 +1,9 @@
-import application.EmployeeService;
-import domain.Employee;
-import infrastructure.bootstrap.DataProvider;
-import infrastructure.formatting.Formatter;
+package io.github.caiogessercc.ems;
+
+import io.github.caiogessercc.ems.application.EmployeeService;
+import io.github.caiogessercc.ems.domain.Employee;
+import io.github.caiogessercc.ems.infrastructure.bootstrap.DataProvider;
+import io.github.caiogessercc.ems.infrastructure.formatting.Formatter;
 
 import java.util.List;
 import java.math.BigDecimal;

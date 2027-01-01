@@ -1,6 +1,6 @@
-package infrastructure.bootstrap;
+package io.github.caiogessercc.ems.infrastructure.bootstrap;
 
-import domain.Employee;
+import io.github.caiogessercc.ems.domain.Employee;
 
 import java.util.List;
 import java.util.ArrayList;

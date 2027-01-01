@@ -1,4 +1,4 @@
-package domain;
+package io.github.caiogessercc.ems.domain;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

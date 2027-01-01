@@ -1,6 +1,6 @@
-package application;
+package io.github.caiogessercc.ems.application;
 
-import domain.Employee;
+import io.github.caiogessercc.ems.domain.Employee;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
