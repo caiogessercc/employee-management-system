@@ -17,66 +17,66 @@ import java.math.RoundingMode;
  */
 public class Employee extends Person {
 
-  private BigDecimal salary;
-  private String role;
+    private BigDecimal salary;
+    private String role;
 
-  public Employee(String name, LocalDate birthDate, BigDecimal salary, String role) {
-    super(name, birthDate);
-    this.salary = validarSalario(salary);
-    this.role = validarRole(role);
-  }
-
-  public BigDecimal getSalary() {
-    return salary;
-  }
-
-  public String getRole() {
-    return role;
-  }
-
-  /**
-   * Aplica aumento percentual ao salário
-   *
-   * Exemplo:
-   * 10% → passar 0.10
-   */
-  public void applySalaryIncrease(BigDecimal percentage) {
-    if (percentage == null) {
-      throw new IllegalArgumentException("O percentual não pode ser nulo");
+    public Employee(String name, LocalDate birthDate, BigDecimal salary, String role) {
+        super(name, birthDate);
+        this.salary = validarSalario(salary);
+        this.role = validarRole(role);
     }
 
-    if (percentage.compareTo(BigDecimal.ZERO) < 0) {
-      throw new IllegalArgumentException("O percentual não pode ser negativo");
+    public BigDecimal getSalary() {
+        return salary;
     }
 
-    BigDecimal increase = salary.multiply(percentage);
-    salary = salary.add(increase).setScale(2, RoundingMode.HALF_UP);
-  }
-
-  private BigDecimal validarSalario(BigDecimal salary) {
-    if (salary == null) {
-      throw new IllegalArgumentException("O salário não pode ser nulo");
+    public String getRole() {
+        return role;
     }
 
-    if (salary.compareTo(BigDecimal.ZERO) < 0) {
-      throw new IllegalArgumentException("O salário não pode ser negativo");
+    /**
+     * Aplica aumento percentual ao salário
+     *
+     * Exemplo:
+     * 10% → passar 0.10
+     */
+    public void applySalaryIncrease(BigDecimal percentage) {
+        if (percentage == null) {
+            throw new IllegalArgumentException("O percentual não pode ser nulo");
+        }
+
+        if (percentage.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("O percentual não pode ser negativo");
+        }
+
+        BigDecimal increase = salary.multiply(percentage);
+        salary = salary.add(increase).setScale(2, RoundingMode.HALF_UP);
     }
 
-    return salary.setScale(2, RoundingMode.HALF_UP);
-  }
+    private BigDecimal validarSalario(BigDecimal salary) {
+        if (salary == null) {
+            throw new IllegalArgumentException("O salário não pode ser nulo");
+        }
 
-  private String validarRole(String role) {
-    if (role == null || role.trim().isEmpty()) {
-      throw new IllegalArgumentException("A função não pode ser vazia");
+        if (salary.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("O salário não pode ser negativo");
+        }
+
+        return salary.setScale(2, RoundingMode.HALF_UP);
     }
-    return role.trim();
-  }
 
-  @Override
-  public String toString() {
-    return "Employee{name='" + getName() +
-        "', birthDate=" + getBirthDate() +
-        ", salary=" + salary +
-        ", role='" + role + "'}";
-  }
+    private String validarRole(String role) {
+        if (role == null || role.trim().isEmpty()) {
+            throw new IllegalArgumentException("A função não pode ser vazia");
+        }
+        return role.trim();
+    }
+
+    @Override
+    public String toString() {
+        return "Employee{name='" + getName() +
+                "', birthDate=" + getBirthDate() +
+                ", salary=" + salary +
+                ", role='" + role + "'}";
+    }
 }

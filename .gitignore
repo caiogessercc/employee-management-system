@@ -1,1 +1,17 @@
+target/
 *.class
+
+.idea/
+*.iml
+.vscode/
+.metals/
+.bloop/
+.classpath
+.project
+.settings/
+
+.DS_Store
+Thumbs.db
+
+*.log
+*.pdf

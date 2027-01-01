@@ -18,58 +18,58 @@ import java.util.stream.Collectors;
  */
 public class EmployeeService {
 
-  public void removeByName(List<Employee> employees, String name) {
-    employees.removeIf(e -> e.getName().equalsIgnoreCase(name));
-  }
+    public void removeByName(List<Employee> employees, String name) {
+        employees.removeIf(e -> e.getName().equalsIgnoreCase(name));
+    }
 
-  public void applySalaryIncrease(List<Employee> employees, BigDecimal percentage) {
-    employees.forEach(e -> e.applySalaryIncrease(percentage));
-  }
+    public void applySalaryIncrease(List<Employee> employees, BigDecimal percentage) {
+        employees.forEach(e -> e.applySalaryIncrease(percentage));
+    }
 
-  public Map<String, List<Employee>> groupByRole(List<Employee> employees) {
-    return employees.stream()
-        .collect(Collectors.groupingBy(Employee::getRole));
-  }
+    public Map<String, List<Employee>> groupByRole(List<Employee> employees) {
+        return employees.stream()
+                .collect(Collectors.groupingBy(Employee::getRole));
+    }
 
-  public List<Employee> filterByBirthMonth(List<Employee> employees, Month... months) {
-    return employees.stream()
-        .filter(e -> {
-          int mes = e.getBirthDate().getMonthValue();
-          for (Month m : months) {
-            if (m.getValue() == mes) {
-              return true;
-            }
-          }
-          return false;
-        })
-        .toList();
-  }
+    public List<Employee> filterByBirthMonth(List<Employee> employees, Month... months) {
+        return employees.stream()
+                .filter(e -> {
+                    int mes = e.getBirthDate().getMonthValue();
+                    for (Month m : months) {
+                        if (m.getValue() == mes) {
+                            return true;
+                        }
+                    }
+                    return false;
+                })
+                .toList();
+    }
 
-  public Employee findOldest(List<Employee> employees) {
-    return employees.stream()
-        .min(Comparator.comparing(Employee::getBirthDate))
-        .orElseThrow(() -> new IllegalStateException("Lista de funcionários está vazia"));
-  }
+    public Employee findOldest(List<Employee> employees) {
+        return employees.stream()
+                .min(Comparator.comparing(Employee::getBirthDate))
+                .orElseThrow(() -> new IllegalStateException("Lista de funcionários está vazia"));
+    }
 
-  public List<Employee> sortByName(List<Employee> employees) {
-    return employees.stream()
-        .sorted(Comparator.comparing(Employee::getName))
-        .toList();
-  }
+    public List<Employee> sortByName(List<Employee> employees) {
+        return employees.stream()
+                .sorted(Comparator.comparing(Employee::getName))
+                .toList();
+    }
 
-  public BigDecimal calculateTotalSalary(List<Employee> employees) {
-    return employees.stream()
-        .map(Employee::getSalary)
-        .reduce(BigDecimal.ZERO, BigDecimal::add);
-  }
+    public BigDecimal calculateTotalSalary(List<Employee> employees) {
+        return employees.stream()
+                .map(Employee::getSalary)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
 
-  /**
-   * Calcula quantos salários mínimos cada funcionário recebe
-   */
-  public Map<String, BigDecimal> calculateMinimumWages(List<Employee> employees, BigDecimal minimumWage) {
-    return employees.stream()
-        .collect(Collectors.toMap(
-            Employee::getName,
-            e -> e.getSalary().divide(minimumWage, 2, RoundingMode.HALF_UP)));
-  }
+    /**
+     * Calcula quantos salários mínimos cada funcionário recebe
+     */
+    public Map<String, BigDecimal> calculateMinimumWages(List<Employee> employees, BigDecimal minimumWage) {
+        return employees.stream()
+                .collect(Collectors.toMap(
+                        Employee::getName,
+                        e -> e.getSalary().divide(minimumWage, 2, RoundingMode.HALF_UP)));
+    }
 }
